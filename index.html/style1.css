@@ -1,0 +1,435 @@
+/* ==========================
+   VARIABLES GENERALES
+========================== */
+/*Las Variables CSS (custom properties) son como “cajitas” donde guardas valores (colores, tamaños, sombras, etc.) para usarlos varias veces en tu diseño.*/
+/*Son valores que tú defines y luego reutilizas en todo tu CSS.*/
+/*Se declaran con dos guiones al inicio --nombre.*/
+/*Su valor puede ser un color, tamaño, fuente u otra propiedad CSS.*/
+:root{/*Es un selector especial que hace referencia al elemento raíz del documento, que normalmente es el <html>.*/
+    --negro:#111111;
+    --gris:#f5f5f5;
+    --grisOscuro:#2c2c2c;
+    --naranja:#ff6b00;
+    --blanco:#ffffff;
+    --sombra:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ==========================
+   CONFIGURACIÓN GENERAL
+========================== */
+
+*{/** es un selector universal*/
+    margin:0;
+    padding:0;
+    box-sizing:border-box;/*Controla cómo se calculan las dimensiones de los elementos (width y height)*/
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color:var(--gris);
+    overflow-x:hidden;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+    background:rgba(17,17,17,.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+    padding:12px 0;
+}
+
+.navbar-brand{/*selector de clase. Aplica los estilos definidos solo a los elementos que tengan class="navbar-brand".*/
+    color:var(--naranja) !important;/*color del texto;var(--naranja) hace referencia a una variable CSS llamada --naranja. Las variables CSS permiten definir colores, tamaños u otros valores globales reutilizables en todo tu sitio web.; !important significa que este estilo sobrescribirá cualquier otro color */
+    font-size:1.6rem;
+    letter-spacing:1px;/*espacio horizontal entre caracteres*/
+}
+
+.navbar-brand i{
+    margin-right:8px;
+}
+
+.nav-link{
+    color:white !important;
+    margin-left:10px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-link:hover{/*clase:nav-link;:hover pseudo-selector: cuando el usuario coloca el cursor sobre el elemento. */
+    color:var(--naranja) !important;/*utiliza una variable CSS, llamada --naranja, que debe estar definida en algún lugar del CSS*/
+    transform:translateY(-2px);/*transformaciones visuales; se usa para mover el elemento en el eje X y/o Y*/
+}
+
+.badge{
+    font-size:.75rem;
+}
+
+/* ==========================
+   CARRUSEL
+========================== */
+
+.carrusel-img{
+    height:700px;
+    object-fit:cover;
+    filter:brightness(70%);
+}
+
+.carousel-item{
+    transition:transform 1s ease;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+    background:white;
+    padding:70px 20px;
+    text-align:center;
+}
+
+.hero h1{/*selector descendente*//*Todos los <h1> que están dentro de un elemento con clase .hero*/
+    font-size:3rem;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:var(--negro);/*El color del texto usa una variable CSS llamada --negro*/
+}
+
+.hero p{
+    font-size:1.2rem;
+    color:#555;
+    margin-bottom:25px;
+}
+
+.hero .btn{/*Selecciona todos los elementos con clase .btn dentro de .hero*/
+    padding:12px 35px;
+    font-weight:bold;
+    border-radius:30px;
+}
+
+
+/* ==========================
+   OFERTA
+========================== */
+
+.oferta{
+    background:linear-gradient(135deg, #ff6b00, #ff8c00 );
+    color:white;
+    padding:40px;
+    margin-bottom:40px;
+}
+
+.oferta h2{
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.oferta p{
+    font-size:1.2rem;
+}
+
+/* ==========================
+   TITULOS
+========================== */
+
+section h2{
+    font-weight:700;
+    color:var(--negro);
+    position:relative;
+    margin-bottom:30px;
+}
+
+section h2::after{/*::after: pseudo-elemento*//*Selecciona todos los <h2> dentro de <section> y les agrega un elemento extra después del texto.*/
+    content:'';
+    width:80px;
+    height:4px;
+    background:var(--naranja);/*Color naranja (usando variable CSS)*/
+    display:block;
+    margin:10px auto;
+}
+
+/* ==========================
+   TARJETAS PRODUCTOS
+========================== */
+
+.card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+    transition:.4s;
+    background:white;
+}
+
+.card:hover{/*pseudo-clase: :hover; .card: selector de clase; Este código hace que una tarjeta (.card) cambie de estilo cuando pasas el mouse encima.*/
+    transform:translateY(-10px);/*Mueve la tarjeta 10px hacia arriba (como si flotara).*/
+    box-shadow:0 15px 30px rgba(0,0,0,.25);/*Agrega una sombra más fuerte, dando efecto de elevación.*/
+}
+
+.card img{
+    height:320px;
+    object-fit:cover;
+}
+
+.card-body{
+    text-align:center;
+}
+
+.card h5{
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:var(--naranja);
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.card button{
+    border-radius:25px;
+    transition:.3s;
+}
+
+.card button:hover{
+    transform:scale(1.05);
+}
+
+/* ==========================
+   SECCIONES
+========================== */
+
+#destacados, #hombres, #mujeres, #accesorios, #registro, #carrito{/*Selector múltiple de ID*/
+    padding-top:80px;
+    padding-bottom:80px;
+}
+
+/* ==========================
+   CARRITO
+========================== */
+
+#listaCarrito{
+    min-height:100px;
+}
+
+.item-carrito{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+    box-shadow:var(--sombra);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.item-carrito h6{
+    margin:0;
+}
+
+.item-carrito span{
+    font-weight:bold;
+    color:var(--naranja);
+}
+
+#total{
+    color:var(--naranja);
+}
+
+/* ==========================
+   FORMULARIO
+========================== */
+
+#formRegistro{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:var(--sombra);
+}
+
+#formRegistro input{
+    height:55px;
+    border-radius:10px;
+}
+
+#formRegistro button{
+    height:55px;
+    font-weight:bold;
+    border-radius:10px;
+}
+
+/* ==========================
+   ALERTAS
+========================== */
+
+.alert{
+    border-radius:10px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+    background:var(--negro);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer h3{
+    color:var(--naranja);
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#ccc;
+}
+
+.redes{
+    margin:20px 0;
+}
+
+.redes i{
+    font-size:2rem;
+    margin:0 15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.redes i:hover{
+    color:var(--naranja);
+    transform:translateY(-5px);
+}
+
+/* ==========================
+   BOTONES GENERALES
+========================== */
+
+.btn-primary{
+    background:#0d6efd;
+}
+
+.btn-danger{
+    background:#dc3545;
+}
+
+.btn-success{
+    background:#198754;
+}
+
+.btn-dark{
+    background:#111;
+}
+
+.btn{
+    border:none;
+}
+
+/* ==========================
+   ANIMACIONES
+========================== */
+
+.card, .hero, .oferta{/*Selector múltiple*//*Todas reciben la misma animación.*/
+    animation:aparecer .8s ease;
+}
+
+@keyframes aparecer{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================
+   RESPONSIVE TABLET
+========================== */
+
+@media(max-width:992px){
+
+    .carrusel-img{
+        height:500px;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+    }
+
+}
+
+/* ==========================
+   RESPONSIVE MOVIL
+========================== */
+
+@media(max-width:768px){
+
+    .carrusel-img{
+        height:350px;
+    }
+
+    .hero{
+        padding:50px 15px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .card img{
+        height:250px;
+    }
+
+    footer{
+        padding:40px 15px;
+    }
+
+    .redes i{
+        font-size:1.5rem;
+    }
+
+}
+
+/* ==========================
+   RESPONSIVE MÓVIL PEQUEÑO
+========================== */
+
+@media(max-width:576px){
+
+    .navbar-brand{
+        font-size:1.2rem;
+    }
+
+    .hero h1{
+        font-size:1.6rem;
+    }
+
+    .hero p{
+        font-size:.9rem;
+    }
+
+    section h2{
+        font-size:1.6rem;
+    }
+
+}
